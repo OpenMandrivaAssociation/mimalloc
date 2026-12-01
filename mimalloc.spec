@@ -30,6 +30,8 @@ BuildOption:	-DMI_BUILD_OBJECT=OFF
 BuildOption:	-DMI_BUILD_TESTS=OFF
 BuildOption:	-DMI_INSTALL_TOPLEVEL=ON
 
+# The aarch64 builder cannot execute the armv8.1-a atomics in this library.
+%ifnarch aarch64
 %pgo
 libdir=
 for d in ./_OMV_rpm_build ./_OMV_rpm_build/lib ./build; do
@@ -70,6 +72,7 @@ int main(void) {
 EOF
 cc -O2 -I include -o "$train/bench" "$train/bench.c" -L"$libdir" -lmimalloc-secure -Wl,-rpath,"$libdir"
 "$train/bench"
+%endif
 
 %description
 mimalloc is a general purpose allocator with a small footprint.
